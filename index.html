@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ameni Abidi - Portfolio</title>
+    <meta
+      name="description"
+      content="Creative Developer & Designer crafting beautiful digital experiences"
+    />
+    <meta name="author" content="Ameni Abidi" />
+
+    <!-- Link to the CSS -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Hero / Landing -->
+    <header class="hero">
+      <!-- animated blurred background circles -->
+      <div class="hero-bg">
+        <div class="blur-circle accent" style="animation-delay: 0s"></div>
+        <div class="blur-circle primary" style="animation-delay: 2s"></div>
+      </div>
+
+      <main class="hero-content" role="main">
+        <h1 class="hero-title">Ameni Abidi</h1>
+        <p class="hero-sub">Frontend Developer</p>
+
+        <section class="profile">
+          <p>
+            Passionate about transforming ideas into stunning, user-friendly web
+            experiences. I combine creativity with code to build interfaces that
+            are both beautiful and functional.
+          </p>
+        </section>
+
+        <section class="passions" aria-label="My Passions">
+          <h2>My Passions</h2>
+          <div class="tags">
+            <span class="tag">UI/UX Design</span>
+            <span class="tag">Modern Web Technologies</span>
+            <span class="tag">Creative Problem Solving</span>
+            <span class="tag">Continuous Learning</span>
+          </div>
+        </section>
+
+        <section class="goal">
+          <p class="goal-quote">
+            "My goal is to craft seamless digital experiences that delight users
+            and push the boundaries of what's possible on the web, one line of
+            code at a time."
+          </p>
+        </section>
+
+        <button id="view-projects" class="cta">
+          <span id="spacing">View My Projects</span>
+          <span class="cta-glow" aria-hidden="true"></span>
+        </button>
+
+        <!-- decorative pulsing dots -->
+        <div class="dots" aria-hidden="true" style="animation-delay: 0.8s">
+          <span class="dot" style="animation-delay: 0s"></span>
+          <span class="dot" style="animation-delay: 0.2s"></span>
+          <span class="dot" style="animation-delay: 0.4s"></span>
+        </div>
+      </main>
+    </header>
+
+    <!-- Projects placeholder section to demonstrate scrolling -->
+    <section id="projects" class="projects" tabindex="-1">
+      <h2>Projects</h2>
+      <p>
+        This is a placeholder for project cards or links. Clicking the "View My
+        Projects" button will smoothly scroll here.
+      </p>
+    </section>
+
+    <!-- Small footer -->
+    <footer class="site-footer">
+      <p>
+        © <span id="year"></span> Ameni Abidi — Built with plain HTML, CSS &
+        JavaScript
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

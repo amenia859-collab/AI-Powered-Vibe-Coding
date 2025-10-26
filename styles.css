@@ -1,0 +1,307 @@
+/* Basic, beginner-friendly CSS with CSS variables and comments */
+
+/* -- Color variables (HSL values as in the original) -- */
+:root {
+  --background: hsl(222 47% 11%);
+  --foreground: hsl(210 40% 98%);
+  --primary: hsl(262 83% 58%); /* accent glow color */
+  --primary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217 33% 17%);
+  --card-bg: hsl(222 47% 11%);
+  --gradient-start: 217 91% 60%;
+  --gradient-mid: 262 83% 58%;
+  --gradient-end: 288 89% 58%;
+  --radius: 12px;
+  --transition: all 0.25s ease;
+}
+
+/* Page reset and layout */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* Hero area */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient background for hero with subtle diagonal */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    hsl(var(--gradient-start)) 0%,
+    hsl(var(--gradient-mid)) 50%,
+    hsl(var(--gradient-end)) 100%
+  );
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* blurred floating circles */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.blur-circle {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.9;
+  transform: translate3d(0, 0, 0);
+  animation: float 6s ease-in-out infinite;
+}
+.blur-circle.primary {
+  background: hsla(210, 80%, 60%, 0.12);
+  right: 5%;
+  bottom: 15%;
+}
+.blur-circle.accent {
+  background: hsla(262, 83%, 58%, 0.12);
+  left: 5%;
+  top: 12%;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-24px);
+  }
+}
+
+/* Hero content card-ish area */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 760px;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(0, 0, 0, 0.03)
+  );
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Title and subtitle */
+.hero-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.85)
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--foreground);
+}
+
+.hero-sub {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.86);
+  opacity: 0.95;
+}
+
+/* Sections inside hero */
+.profile p,
+.goal-quote {
+  margin: 0 auto 1rem;
+  max-width: 55ch;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* passions / tags */
+.passions h2 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.95);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+.tag {
+  padding: 0.45rem 0.8rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+/* quote style */
+.goal-quote {
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* CTA button */
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  margin-top: 0.6rem;
+  background: linear-gradient(
+    90deg,
+    hsl(262 83% 58%) 0%,
+    hsl(288 89% 58%) 100%
+  );
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 6px 18px rgba(38, 0, 60, 0.18);
+  overflow: hidden;
+}
+.cta:focus {
+  outline: 3px solid rgba(255, 255, 255, 0.12);
+  outline-offset: 3px;
+}
+.cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(38, 0, 60, 0.22);
+}
+
+/* glow overlay inside the CTA (absolute element) */
+.cta-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0)
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+.cta:hover .cta-glow {
+  opacity: 1;
+}
+
+/* pulsing decorative dots */
+.dots {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 1.25rem;
+  align-items: center;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  opacity: 0.9;
+  animation: pulse 1.2s infinite ease-in-out;
+}
+.dot:nth-child(2) {
+  transform: scale(0.92);
+}
+.dot:nth-child(3) {
+  transform: scale(0.84);
+}
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+}
+
+/* Projects placeholder */
+.projects {
+  padding: 4rem 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.95);
+}
+.projects h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+/* Simple responsive tweaks */
+@media (max-width: 600px) {
+  .hero-content {
+    padding: 1.25rem;
+  }
+  .blur-circle {
+    width: 300px;
+    height: 300px;
+    filter: blur(36px);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .blur-circle,
+  .dot {
+    animation: none !important;
+  }
+  .cta {
+    transition: none;
+  }
+}
